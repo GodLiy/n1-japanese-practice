@@ -25,7 +25,11 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # The static site uses onnxruntime-web. Skip the CUDA EP download:
+      # v1.21.0's linux-x64-gpu tarball 404s and fails npm ci on hosted runners.
       - name: Install
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
         run: npm ci
       - name: Build
         run: npm run build
