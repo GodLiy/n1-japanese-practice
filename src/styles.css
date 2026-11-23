@@ -87,9 +87,14 @@ p { margin: 0.4rem 0; }
   position: sticky;
   top: 0;
   z-index: 20;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  background-color: color-mix(in srgb, var(--bg) 88%, transparent);
+  background-image: var(--seigaiha);
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  background-size: 72px 16px;
   backdrop-filter: blur(12px);
   border-bottom: 1px solid transparent;
+  padding-bottom: 16px;
 }
 .topbar-inner { display: flex; align-items: center; gap: 18px; min-height: 68px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; margin-right: auto; }
@@ -151,7 +156,18 @@ rt {
 }
 .inset { padding: 18px 18px 16px; }
 .narrow { padding: 28px 22px; max-width: 520px; }
-.hero { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; margin-bottom: 22px; }
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-end;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  background-image: var(--seigaiha);
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  background-size: 72px 16px;
+}
 .enso {
   width: 92px;
   height: 92px;
@@ -507,11 +523,13 @@ summary { cursor: pointer; color: var(--accent); }
   --maple: #b8432e;
   --maple-deep: #8d3b28;
   --asanoha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='56' viewBox='0 0 48 56'%3E%3Cg fill='none' stroke='%231d1a16' stroke-opacity='0.16' stroke-width='0.7'%3E%3Cpath d='M24 1L47 14.5V41.5L24 55L1 41.5V14.5Z'/%3E%3Cpath d='M24 1V55M1 14.5L47 41.5M47 14.5L1 41.5'/%3E%3C/g%3E%3C/svg%3E");
+  --seigaiha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='16' viewBox='0 0 72 16'%3E%3Cg fill='none' stroke='%231e3a5f' stroke-opacity='0.48' stroke-width='0.75'%3E%3Cpath d='M0 16A12 12 0 0 1 24 16M4 16A8 8 0 0 1 20 16M7 16A5 5 0 0 1 17 16M24 16A12 12 0 0 1 48 16M28 16A8 8 0 0 1 44 16M31 16A5 5 0 0 1 41 16M48 16A12 12 0 0 1 72 16M52 16A8 8 0 0 1 68 16M55 16A5 5 0 0 1 65 16'/%3E%3C/g%3E%3C/svg%3E");
 }
 :root[data-theme='dark'] {
   --maple: #e7a090;
   --maple-deep: #c98474;
   --asanoha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='56' viewBox='0 0 48 56'%3E%3Cg fill='none' stroke='%23f3eee6' stroke-opacity='0.14' stroke-width='0.7'%3E%3Cpath d='M24 1L47 14.5V41.5L24 55L1 41.5V14.5Z'/%3E%3Cpath d='M24 1V55M1 14.5L47 41.5M47 14.5L1 41.5'/%3E%3C/g%3E%3C/svg%3E");
+  --seigaiha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='16' viewBox='0 0 72 16'%3E%3Cg fill='none' stroke='%23d7e4f5' stroke-opacity='0.62' stroke-width='0.8'%3E%3Cpath d='M0 16A12 12 0 0 1 24 16M4 16A8 8 0 0 1 20 16M7 16A5 5 0 0 1 17 16M24 16A12 12 0 0 1 48 16M28 16A8 8 0 0 1 44 16M31 16A5 5 0 0 1 41 16M48 16A12 12 0 0 1 72 16M52 16A8 8 0 0 1 68 16M55 16A5 5 0 0 1 65 16'/%3E%3C/g%3E%3C/svg%3E");
 }
 .paper,
 .stat,
