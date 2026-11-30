@@ -522,14 +522,18 @@ summary { cursor: pointer; color: var(--accent); }
 :root {
   --maple: #b8432e;
   --maple-deep: #8d3b28;
+  --tsubaki: #7c2436;
   --asanoha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='56' viewBox='0 0 48 56'%3E%3Cg fill='none' stroke='%231d1a16' stroke-opacity='0.16' stroke-width='0.7'%3E%3Cpath d='M24 1L47 14.5V41.5L24 55L1 41.5V14.5Z'/%3E%3Cpath d='M24 1V55M1 14.5L47 41.5M47 14.5L1 41.5'/%3E%3C/g%3E%3C/svg%3E");
   --seigaiha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='16' viewBox='0 0 72 16'%3E%3Cg fill='none' stroke='%231e3a5f' stroke-opacity='0.48' stroke-width='0.75'%3E%3Cpath d='M0 16A12 12 0 0 1 24 16M4 16A8 8 0 0 1 20 16M7 16A5 5 0 0 1 17 16M24 16A12 12 0 0 1 48 16M28 16A8 8 0 0 1 44 16M31 16A5 5 0 0 1 41 16M48 16A12 12 0 0 1 72 16M52 16A8 8 0 0 1 68 16M55 16A5 5 0 0 1 65 16'/%3E%3C/g%3E%3C/svg%3E");
+  --yukiwa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%231d1a16' stroke-opacity='0.18' stroke-width='0.7'%3E%3Ccircle cx='0' cy='0' r='12'/%3E%3Ccircle cx='24' cy='0' r='12'/%3E%3Ccircle cx='48' cy='0' r='12'/%3E%3Ccircle cx='0' cy='24' r='12'/%3E%3Ccircle cx='24' cy='24' r='12'/%3E%3Ccircle cx='48' cy='24' r='12'/%3E%3Ccircle cx='0' cy='48' r='12'/%3E%3Ccircle cx='24' cy='48' r='12'/%3E%3Ccircle cx='48' cy='48' r='12'/%3E%3Ccircle cx='12' cy='12' r='12'/%3E%3Ccircle cx='36' cy='12' r='12'/%3E%3Ccircle cx='12' cy='36' r='12'/%3E%3Ccircle cx='36' cy='36' r='12'/%3E%3C/g%3E%3C/svg%3E");
 }
 :root[data-theme='dark'] {
   --maple: #e7a090;
   --maple-deep: #c98474;
+  --tsubaki: #d4788a;
   --asanoha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='56' viewBox='0 0 48 56'%3E%3Cg fill='none' stroke='%23f3eee6' stroke-opacity='0.14' stroke-width='0.7'%3E%3Cpath d='M24 1L47 14.5V41.5L24 55L1 41.5V14.5Z'/%3E%3Cpath d='M24 1V55M1 14.5L47 41.5M47 14.5L1 41.5'/%3E%3C/g%3E%3C/svg%3E");
   --seigaiha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='16' viewBox='0 0 72 16'%3E%3Cg fill='none' stroke='%23d7e4f5' stroke-opacity='0.62' stroke-width='0.8'%3E%3Cpath d='M0 16A12 12 0 0 1 24 16M4 16A8 8 0 0 1 20 16M7 16A5 5 0 0 1 17 16M24 16A12 12 0 0 1 48 16M28 16A8 8 0 0 1 44 16M31 16A5 5 0 0 1 41 16M48 16A12 12 0 0 1 72 16M52 16A8 8 0 0 1 68 16M55 16A5 5 0 0 1 65 16'/%3E%3C/g%3E%3C/svg%3E");
+  --yukiwa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23f3eee6' stroke-opacity='0.22' stroke-width='0.75'%3E%3Ccircle cx='0' cy='0' r='12'/%3E%3Ccircle cx='24' cy='0' r='12'/%3E%3Ccircle cx='48' cy='0' r='12'/%3E%3Ccircle cx='0' cy='24' r='12'/%3E%3Ccircle cx='24' cy='24' r='12'/%3E%3Ccircle cx='48' cy='24' r='12'/%3E%3Ccircle cx='0' cy='48' r='12'/%3E%3Ccircle cx='24' cy='48' r='12'/%3E%3Ccircle cx='48' cy='48' r='12'/%3E%3Ccircle cx='12' cy='12' r='12'/%3E%3Ccircle cx='36' cy='12' r='12'/%3E%3Ccircle cx='12' cy='36' r='12'/%3E%3Ccircle cx='36' cy='36' r='12'/%3E%3C/g%3E%3C/svg%3E");
 }
 .paper,
 .stat,
@@ -546,14 +550,25 @@ summary { cursor: pointer; color: var(--accent); }
 .momiji { width: 16px; height: 16px; display: block; color: var(--maple); }
 .momiji.deep { width: 11px; height: 11px; color: var(--maple-deep); transform: rotate(22deg); }
 .momiji.tilt { width: 13px; height: 13px; transform: rotate(-28deg); }
+.tsubaki { width: 15px; height: 15px; display: block; color: var(--tsubaki); margin-right: 1px; }
 .hero-mark { position: relative; width: 128px; height: 108px; flex: none; }
 .hero-mark .enso { position: absolute; right: 0; bottom: 0; }
 .hero-leaves { position: absolute; left: 0; top: 4px; }
+.yukiwa-band {
+  height: 22px;
+  margin: -4px 0 18px;
+  background-image: var(--yukiwa);
+  background-size: 44px 44px;
+  background-position: center 8px;
+  pointer-events: none;
+}
 .home-search { margin-bottom: 22px; }
 .home-search .item-list { margin-top: 8px; }
 @media (max-width: 640px) {
   .hero-mark { width: 72px; height: 48px; }
   .hero-leaves .momiji { width: 14px; height: 14px; }
+  .hero-leaves .tsubaki { width: 12px; height: 12px; }
+  .yukiwa-band { height: 18px; margin-bottom: 14px; }
 }
 
 .host-guide {

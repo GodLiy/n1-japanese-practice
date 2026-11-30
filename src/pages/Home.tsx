@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { HomeSearch } from '../components/HomeSearch.tsx'
-import { Momiji } from '../components/Momiji.tsx'
+import { Momiji, Tsubaki } from '../components/Momiji.tsx'
 import { articles } from '../content/articles.ts'
 import { dictionary } from '../content/dictionary.ts'
 import { listeningItems } from '../content/listening.ts'
@@ -77,12 +77,14 @@ export function Home() {
         <div className="hero-mark" aria-hidden="true">
           <div className="enso" />
           <span className="momiji-cluster hero-leaves">
+            <Tsubaki className="tsubaki" />
             <Momiji className="momiji tilt" />
             <Momiji className="momiji" />
             <Momiji className="momiji deep" />
           </span>
         </div>
       </section>
+      <div className="yukiwa-band" aria-hidden="true" />
 
       <section className="stat-row" aria-label="练习概况">
         <article className="stat">

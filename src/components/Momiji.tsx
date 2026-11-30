@@ -1,3 +1,18 @@
+export function Tsubaki({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <g fill="currentColor">
+        <ellipse cx="32" cy="13" rx="7.5" ry="13" />
+        <ellipse cx="32" cy="13" rx="7.5" ry="13" transform="rotate(72 32 32)" />
+        <ellipse cx="32" cy="13" rx="7.5" ry="13" transform="rotate(144 32 32)" />
+        <ellipse cx="32" cy="13" rx="7.5" ry="13" transform="rotate(216 32 32)" />
+        <ellipse cx="32" cy="13" rx="7.5" ry="13" transform="rotate(288 32 32)" />
+      </g>
+      <circle cx="32" cy="32" r="4.5" fill="var(--pistil)" />
+    </svg>
+  )
+}
+
 export function Momiji({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
