@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { HomeSearch } from '../components/HomeSearch.tsx'
-import { Momiji, Tsubaki } from '../components/Momiji.tsx'
+import { Momiji, Nanten, Tsubaki } from '../components/Momiji.tsx'
 import { articles } from '../content/articles.ts'
 import { dictionary } from '../content/dictionary.ts'
 import { listeningItems } from '../content/listening.ts'
@@ -9,7 +9,8 @@ import { readSets } from '../content/readaloud.ts'
 import { roleScenarios } from '../content/roleplay.ts'
 import { shadowPassages } from '../content/shadowing.ts'
 import { averageBest, formatWhen, suggestId } from '../lib/day.ts'
-import { modeLabel } from '../lib/labels.ts'
+import { domainLabel, modeLabel } from '../lib/labels.ts'
+import { isNantenSeason, isThisWeek, yearEndGreeting } from '../lib/week.ts'
 import { usePageTitle } from '../lib/usePageTitle.ts'
 import { useStore } from '../lib/useStore.ts'
 
@@ -76,12 +77,16 @@ export function Home() {
         </div>
         <div className="hero-mark" aria-hidden="true">
           <div className="enso" />
-          <span className="momiji-cluster hero-leaves">
-            <Tsubaki className="tsubaki" />
-            <Momiji className="momiji tilt" />
-            <Momiji className="momiji" />
-            <Momiji className="momiji deep" />
-          </span>
+          {isNantenSeason() ? (
+            <Nanten className="nanten hero-nanten" />
+          ) : (
+            <span className="momiji-cluster hero-leaves">
+              <Tsubaki className="tsubaki" />
+              <Momiji className="momiji tilt" />
+              <Momiji className="momiji" />
+              <Momiji className="momiji deep" />
+            </span>
+          )}
         </div>
       </section>
       <div className="yukiwa-band" aria-hidden="true" />
@@ -115,21 +120,70 @@ export function Home() {
       </section>
 
       <section>
+        <h2>
+          本周新增
+          {yearEndGreeting() ? <span className="year-end-note">{yearEndGreeting()}</span> : null}
+        </h2>
+        <ul className="item-list fresh-list">
+          {listeningItems.filter((item) => isThisWeek(item.id)).map((item) => (
+            <li key={item.id}>
+              <Link to={`/listen/${item.id}`} className={item.sceneZh ? 'item-row is-life' : 'item-row'}>
+                <span className="item-kicker">听解 · {item.sceneZh ?? domainLabel[item.domain]}</span>
+                <span className="item-title">{item.title}</span>
+              </Link>
+            </li>
+          ))}
+          {articles.filter((item) => isThisWeek(item.id)).map((item) => (
+            <li key={item.id}>
+              <Link to={`/reading/${item.id}`} className={item.sceneZh ? 'item-row is-life' : 'item-row'}>
+                <span className="item-kicker">阅读 · {item.sceneZh ?? domainLabel[item.topic]}</span>
+                <span className="item-title">{item.title}</span>
+              </Link>
+            </li>
+          ))}
+          {shadowPassages.filter((item) => isThisWeek(item.id)).map((item) => (
+            <li key={item.id}>
+              <Link to={`/speak/shadow/${item.id}`} className={item.sceneZh ? 'item-row is-life' : 'item-row'}>
+                <span className="item-kicker">跟读 · {item.sceneZh ?? domainLabel[item.domain]}</span>
+                <span className="item-title">{item.title}</span>
+              </Link>
+            </li>
+          ))}
+          {roleScenarios.filter((item) => isThisWeek(item.id)).map((item) => (
+            <li key={item.id}>
+              <Link to={`/speak/role/${item.id}`} className={item.sceneZh ? 'item-row is-life' : 'item-row'}>
+                <span className="item-kicker">应对 · {item.sceneZh ?? domainLabel[item.domain]}</span>
+                <span className="item-title">{item.title}</span>
+              </Link>
+            </li>
+          ))}
+          {readSets.filter((item) => isThisWeek(item.id)).map((item) => (
+            <li key={item.id}>
+              <Link to={`/speak/read/${item.id}`} className={item.sceneZh ? 'item-row is-life' : 'item-row'}>
+                <span className="item-kicker">朗读 · {item.sceneZh ?? domainLabel[item.domain]}</span>
+                <span className="item-title">{item.title}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
         <h2>今天建议</h2>
         <div className="today-grid">
-          <Link to={`/listen/${listen.id}`} className="paper card-link">
+          <Link to={`/listen/${listen.id}`} className={listen.sceneZh ? 'paper card-link is-life' : 'paper card-link'}>
             <span className="item-kicker">听解 · {listen.minutes}</span>
             <strong>{listen.title}</strong>
             <p>{listen.summaryZh ?? listen.situationZh}</p>
             <span className="go">开始听</span>
           </Link>
-          <Link to={`/reading/${article.id}`} className="paper card-link">
+          <Link to={`/reading/${article.id}`} className={article.sceneZh ? 'paper card-link is-life' : 'paper card-link'}>
             <span className="item-kicker">阅读 · {article.minutes}</span>
             <strong>{article.title}</strong>
             <p>{article.leadZh}</p>
             <span className="go">开始阅读</span>
           </Link>
-          <Link to={`/speak/${pool.mode}/${speak.id}`} className="paper card-link">
+          <Link to={`/speak/${pool.mode}/${speak.id}`} className={speak.sceneZh ? 'paper card-link is-life' : 'paper card-link'}>
             <span className="item-kicker">{modeLabel[pool.mode]} · {speak.minutes}</span>
             <strong>{speak.title}</strong>
             <p>{speakBlurb}</p>

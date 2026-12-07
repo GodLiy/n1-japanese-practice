@@ -6,9 +6,9 @@ import { listeningItems } from '../content/listening.ts'
 import { readSets } from '../content/readaloud.ts'
 import { roleScenarios } from '../content/roleplay.ts'
 import { shadowPassages } from '../content/shadowing.ts'
-import { dictTopicLabel, domainLabel, domainOrder } from '../lib/labels.ts'
+import { dictTopicLabel, domainLabel, domainOrder, levelLabel } from '../lib/labels.ts'
 import { kataToHira } from '../lib/score.ts'
-import type { DictTopic, Domain } from '../types.ts'
+import type { ArticleLevel, DictTopic, Domain } from '../types.ts'
 
 type ModuleId = 'all' | 'listen' | 'speak' | 'read' | 'word'
 
@@ -22,6 +22,9 @@ type Hit = {
   blurb: string
   domain?: Domain
   dictTopic?: DictTopic
+  level?: ArticleLevel
+  sceneZh?: string
+  life?: boolean
   hay: string
 }
 
@@ -58,6 +61,7 @@ export function HomeSearch() {
   const [moduleId, setModuleId] = useState<ModuleId>('all')
   const [topic, setTopic] = useState<Domain | 'all'>('all')
   const [date, setDate] = useState('all')
+  const [level, setLevel] = useState<ArticleLevel | 'all'>('all')
   const needle = fold(query)
 
   const { hits, dates, topics } = useMemo(() => {
@@ -72,7 +76,9 @@ export function HomeSearch() {
         title: item.title,
         blurb: item.summaryZh ?? item.situationZh,
         domain: item.domain,
-        hay: fold(`${item.title} ${item.titleJa ?? ''} ${item.summaryZh ?? ''} ${item.situationZh} ${item.sourceZh ?? ''} ${item.newsDate ?? ''}`),
+        sceneZh: item.sceneZh,
+        life: Boolean(item.sceneZh),
+        hay: fold(`${item.title} ${item.titleJa ?? ''} ${item.sceneZh ?? ''} ${item.summaryZh ?? ''} ${item.situationZh} ${item.sourceZh ?? ''} ${item.newsDate ?? ''}`),
       })
     }
     for (const item of shadowPassages) {
@@ -85,7 +91,9 @@ export function HomeSearch() {
         title: item.title,
         blurb: item.summaryZh ?? item.coachZh,
         domain: item.domain,
-        hay: fold(`${item.title} ${item.titleJa ?? ''} ${item.summaryZh ?? ''} ${item.coachZh} ${item.sourceZh ?? ''} ${item.newsDate ?? ''}`),
+        sceneZh: item.sceneZh,
+        life: Boolean(item.sceneZh),
+        hay: fold(`${item.title} ${item.titleJa ?? ''} ${item.sceneZh ?? ''} ${item.summaryZh ?? ''} ${item.coachZh} ${item.sourceZh ?? ''} ${item.newsDate ?? ''}`),
       })
     }
     for (const item of roleScenarios) {
@@ -98,7 +106,9 @@ export function HomeSearch() {
         title: item.title,
         blurb: item.summaryZh ?? item.situationZh,
         domain: item.domain,
-        hay: fold(`${item.title} ${item.titleJa ?? ''} ${item.summaryZh ?? ''} ${item.situationZh} ${item.sourceZh ?? ''} ${item.newsDate ?? ''}`),
+        sceneZh: item.sceneZh,
+        life: Boolean(item.sceneZh),
+        hay: fold(`${item.title} ${item.titleJa ?? ''} ${item.sceneZh ?? ''} ${item.summaryZh ?? ''} ${item.situationZh} ${item.sourceZh ?? ''} ${item.newsDate ?? ''}`),
       })
     }
     for (const item of readSets) {
@@ -111,7 +121,9 @@ export function HomeSearch() {
         title: item.title,
         blurb: item.summaryZh ?? item.focusZh,
         domain: item.domain,
-        hay: fold(`${item.title} ${item.titleJa ?? ''} ${item.summaryZh ?? ''} ${item.focusZh} ${item.sourceZh ?? ''} ${item.newsDate ?? ''}`),
+        sceneZh: item.sceneZh,
+        life: Boolean(item.sceneZh),
+        hay: fold(`${item.title} ${item.titleJa ?? ''} ${item.sceneZh ?? ''} ${item.summaryZh ?? ''} ${item.focusZh} ${item.sourceZh ?? ''} ${item.newsDate ?? ''}`),
       })
     }
     for (const item of articles) {
@@ -124,7 +136,10 @@ export function HomeSearch() {
         title: item.title,
         blurb: item.leadZh,
         domain: item.topic,
-        hay: fold(`${item.title} ${item.titleJa ?? ''} ${item.leadZh} ${item.sourceZh ?? ''} ${item.newsDate ?? ''}`),
+        level: item.level,
+        sceneZh: item.sceneZh,
+        life: Boolean(item.sceneZh),
+        hay: fold(`${item.title} ${item.titleJa ?? ''} ${item.sceneZh ?? ''} ${item.leadZh} ${item.sourceZh ?? ''} ${item.newsDate ?? ''}`),
       })
     }
     for (const entry of dictionary) {
@@ -136,7 +151,7 @@ export function HomeSearch() {
         title: entry.word,
         blurb: entry.meaningZh,
         dictTopic: entry.topic,
-        hay: fold(`${entry.word} ${entry.reading} ${entry.meaningZh} ${entry.senses.map((sense) => sense.meaningZh).join(' ')}`),
+        hay: fold(`${entry.word} ${entry.reading} ${(entry.forms ?? []).join(' ')} ${entry.meaningZh} ${entry.senses.map((sense) => `${sense.pos} ${sense.meaningZh}`).join(' ')}`),
       })
     }
     const dateSet = new Set<string>()
@@ -152,7 +167,7 @@ export function HomeSearch() {
     }
   }, [])
 
-  const active = needle.length > 0 || moduleId !== 'all' || topic !== 'all' || date !== 'all'
+  const active = needle.length > 0 || moduleId !== 'all' || topic !== 'all' || date !== 'all' || level !== 'all'
   const visible = hits.filter((hit) => {
     if (moduleId === 'listen' && hit.moduleLabel !== '听力') return false
     if (moduleId === 'speak' && !['跟读', '应对', '朗读'].includes(hit.moduleLabel)) return false
@@ -166,10 +181,14 @@ export function HomeSearch() {
         if (dictForDomain[topic] !== hit.dictTopic) return false
       }
     }
+    if (level !== 'all' && hit.level !== level) return false
     if (needle && !hit.hay.includes(needle)) return false
     return true
   })
-  const shown = visible.slice(0, 24)
+  const practiceAll = visible.filter((hit) => hit.moduleLabel !== '词汇')
+  const wordAll = visible.filter((hit) => hit.moduleLabel === '词汇')
+  const practice = practiceAll.slice(0, 12)
+  const words = wordAll.slice(0, 12)
 
   return (
     <section className="paper note-card home-search" aria-label="搜索练习">
@@ -180,7 +199,7 @@ export function HomeSearch() {
         <input
           type="search"
           value={query}
-          placeholder="标题、词或中文"
+          placeholder="标题、场景、词或中文"
           aria-label="搜索听力、口语、阅读和词汇"
           onChange={(event) => setQuery(event.target.value)}
         />
@@ -207,6 +226,11 @@ export function HomeSearch() {
           </button>
         ))}
       </div>
+      <div className="chips" aria-label="按难度筛选">
+        <button type="button" className={level === 'all' ? 'chip is-on' : 'chip'} onClick={() => setLevel('all')}>全部难度</button>
+        <button type="button" className={level === 'n1' ? 'chip is-on' : 'chip'} onClick={() => setLevel('n1')}>{levelLabel.n1}</button>
+        <button type="button" className={level === 'n1plus' ? 'chip is-on' : 'chip'} onClick={() => setLevel('n1plus')}>{levelLabel.n1plus}</button>
+      </div>
       <div className="chips" aria-label="按日期筛选">
         <button type="button" className={date === 'all' ? 'chip is-on' : 'chip'} onClick={() => setDate('all')}>
           全部日期
@@ -220,25 +244,49 @@ export function HomeSearch() {
       {active ? (
         <>
           <p className="fine" aria-live="polite">
-            {visible.length} 条{visible.length > shown.length ? `，先显示 ${shown.length} 条` : ''}
+            练习 {practiceAll.length} 条，单词 {wordAll.length} 条
+            {practiceAll.length > practice.length || wordAll.length > words.length ? '，每栏先显示 12 条' : ''}
           </p>
-          {shown.length === 0 ? (
+          {practice.length === 0 && words.length === 0 ? (
             <p className="muted">没有符合的练习或词。换一个主题，或把词写得再短一些。</p>
           ) : (
-            <ul className="item-list">
-              {shown.map((hit) => (
-                <li key={hit.key}>
-                  <Link to={hit.href} className="item-row">
-                    <span className="item-kicker">
-                      {hit.moduleLabel} · {hit.topicLabel}
-                      {hit.date ? ` · ${hit.date}` : ''}
-                    </span>
-                    <span className="item-title">{hit.title}</span>
-                    <span className="item-blurb">{clip(hit.blurb)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <>
+              {practice.length > 0 ? (
+                <>
+                  <h3>练习</h3>
+                  <ul className="item-list">
+                    {practice.map((hit) => (
+                      <li key={hit.key}>
+                        <Link to={hit.href} className={hit.life ? 'item-row is-life' : 'item-row'}>
+                          <span className="item-kicker">
+                            {hit.moduleLabel} · {hit.sceneZh ?? hit.topicLabel}
+                            {hit.date ? ` · ${hit.date}` : ''}
+                          </span>
+                          <span className="item-title">{hit.title}</span>
+                          <span className="item-blurb">{clip(hit.blurb)}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+              {words.length > 0 ? (
+                <>
+                  <h3>单词</h3>
+                  <ul className="item-list">
+                    {words.map((hit) => (
+                      <li key={hit.key}>
+                        <Link to={hit.href} className="item-row">
+                          <span className="item-kicker">{hit.moduleLabel} · {hit.topicLabel}</span>
+                          <span className="item-title">{hit.title}</span>
+                          <span className="item-blurb">{clip(hit.blurb)}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+            </>
           )}
         </>
       ) : (

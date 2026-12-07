@@ -52,6 +52,7 @@ export function SpeakHome() {
           blurb: item.summaryZh ?? item.coachZh,
           sourceZh: item.sourceZh,
           newsDate: item.newsDate,
+          sceneZh: item.sceneZh,
         }))}
       />
 
@@ -70,6 +71,7 @@ export function SpeakHome() {
           blurb: item.summaryZh ?? item.situationZh,
           sourceZh: item.sourceZh,
           newsDate: item.newsDate,
+          sceneZh: item.sceneZh,
         }))}
       />
 
@@ -88,6 +90,7 @@ export function SpeakHome() {
           blurb: item.summaryZh ?? item.focusZh,
           sourceZh: item.sourceZh,
           newsDate: item.newsDate,
+          sceneZh: item.sceneZh,
         }))}
       />
     </section>

@@ -22,6 +22,7 @@ export function ListenList() {
           blurb: item.summaryZh ?? item.focusZh,
           sourceZh: item.sourceZh,
           newsDate: item.newsDate,
+          sceneZh: item.sceneZh,
         }))}
       />
     </section>

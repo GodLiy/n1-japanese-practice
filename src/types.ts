@@ -58,6 +58,8 @@ export type ListeningItem = {
   situationZh: string
   sourceZh?: string
   newsDate?: string
+  /** 生活场景分组，如「窗口・手续」。新闻条目不写。 */
+  sceneZh?: string
   lines: SpeakerLine[]
   questions: ListenQuestion[]
   vocab: Vocab[]
@@ -80,6 +82,8 @@ export type ShadowPassage = {
   coachZh: string
   sourceZh?: string
   newsDate?: string
+  /** 生活场景分组，如「医疗」。新闻条目不写。 */
+  sceneZh?: string
   chunks: ShadowChunk[]
 }
 
@@ -113,6 +117,8 @@ export type RoleScenario = {
   coachZh: string
   sourceZh?: string
   newsDate?: string
+  /** 生活场景分组，如「职场」。新闻条目不写。 */
+  sceneZh?: string
   relatedId?: string
   relatedLabel?: string
 }
@@ -132,6 +138,8 @@ export type ReadSet = {
   summaryZh?: string
   sourceZh?: string
   newsDate?: string
+  /** 生活场景分组，如「住房・搬家」。新闻条目不写。 */
+  sceneZh?: string
   sentences: ReadSentence[]
 }
 
@@ -147,6 +155,8 @@ export type Article = {
   leadZh: string
   sourceZh?: string
   newsDate?: string
+  /** 生活场景分组，如「通信・快递」。新闻条目不写。 */
+  sceneZh?: string
   paragraphs: string[]
   questions: ListenQuestion[]
 }

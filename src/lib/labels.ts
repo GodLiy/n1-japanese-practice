@@ -45,7 +45,7 @@ export const questionTypeLabel: Record<QuestionType, string> = {
   implication: '言外之意',
   intent: '作者意图',
   inference: '推断',
-  vocab: '词在文中',
+  vocab: '词义',
 }
 
 export const questionListenFor: Record<QuestionType, string> = {

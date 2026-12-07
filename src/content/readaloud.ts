@@ -2,6 +2,7 @@ import type { ReadSet } from '../types.ts'
 import { moreRead } from './daily-next.ts'
 import { lifeRead } from './read-life.ts'
 import { newsRead } from './read-news.ts'
+import { applyScene } from './scenes.ts'
 
 const coreRead: ReadSet[] = [
   {
@@ -108,7 +109,7 @@ const coreRead: ReadSet[] = [
   },
 ]
 
-export const readSets: ReadSet[] = [...coreRead, ...newsRead, ...lifeRead, ...moreRead]
+export const readSets: ReadSet[] = applyScene([...coreRead, ...newsRead, ...lifeRead, ...moreRead])
 
 export function getReadSet(id: string): ReadSet | undefined {
   return readSets.find((item) => item.id === id)
