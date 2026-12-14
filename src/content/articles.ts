@@ -2,6 +2,7 @@ import type { Article } from '../types.ts'
 import { moreArticles } from './daily-next.ts'
 import { lifeArticles } from './articles-life.ts'
 import { newsArticles } from './articles-news.ts'
+import { w51Articles } from './week-w51-articles.ts'
 import { applyScene } from './scenes.ts'
 
 const coreArticles: Article[] = [
@@ -720,7 +721,7 @@ const coreArticles: Article[] = [
   },
 ]
 
-export const articles: Article[] = applyScene([...coreArticles, ...newsArticles, ...lifeArticles, ...moreArticles])
+export const articles: Article[] = applyScene([...coreArticles, ...newsArticles, ...lifeArticles, ...moreArticles, ...w51Articles])
 
 export function getArticle(id: string): Article | undefined {
   return articles.find((item) => item.id === id)

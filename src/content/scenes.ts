@@ -1,6 +1,6 @@
 import type { Domain } from '../types.ts'
 
-export const sceneOrder = ['窗口・手续', '医疗', '住房・搬家', '通信・快递', '职场'] as const
+export const sceneOrder = ['年末年始', '窗口・手续', '医疗', '住房・搬家', '通信・快递', '日常购物・服务', '职场'] as const
 
 const sceneById: Record<string, string> = {
   L23: '窗口・手续',

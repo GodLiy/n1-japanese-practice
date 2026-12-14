@@ -2,6 +2,7 @@ import type { ListeningItem } from '../types.ts'
 import { moreListening } from './daily-next.ts'
 import { lifeListening } from './listening-life.ts'
 import { newsListening } from './listening-news.ts'
+import { w51Listening } from './week-w51-listening.ts'
 import { applyScene } from './scenes.ts'
 
 const coreListening: ListeningItem[] = [
@@ -818,7 +819,7 @@ const coreListening: ListeningItem[] = [
   },
 ]
 
-export const listeningItems: ListeningItem[] = applyScene([...coreListening, ...newsListening, ...lifeListening, ...moreListening])
+export const listeningItems: ListeningItem[] = applyScene([...coreListening, ...newsListening, ...lifeListening, ...moreListening, ...w51Listening])
 
 export function getListening(id: string): ListeningItem | undefined {
   return listeningItems.find((item) => item.id === id)

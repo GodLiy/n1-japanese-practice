@@ -1,6 +1,7 @@
 import type { DictEntry } from '../types.ts'
+import { applyW51 } from './dict-w51.ts'
 
-export const dictionary: DictEntry[] = [
+const dictionaryBase: DictEntry[] = [
   { id: '法案', word: '法案', reading: 'ほうあん', pos: '名词', topic: 'politics', senses: [{ pos: '名词', meaningZh: '提交给议会讨论的法律草案' }], meaningZh: '提交给议会讨论的法律草案', example: '野党は独自の法案を委員会に出した。', exampleZh: '在野党把自己的法案交到了委员会。' },
   { id: '提出', word: '提出', reading: 'ていしゅつ', pos: '名词（サ变）', topic: 'politics', senses: [{ pos: '名词（サ变）', meaningZh: '把文件或意见正式交出去' }], meaningZh: '把文件或意见正式交出去', example: '申請書は金曜の正午までに提出する。', exampleZh: '申请书要在周五中午之前提交。' },
   { id: '成立', word: '成立', reading: 'せいりつ', pos: '名词（サ变）', topic: 'politics', senses: [{ pos: '名词（サ变）', meaningZh: '法案获得通过而成为法律' }, { pos: '名词', meaningZh: '协议或法案生效' }], meaningZh: '法案获得通过而成为法律；协议或法案生效', example: '改正案は昨夜の採決で成立した。', exampleZh: '修正案在昨晚的表决中通过了。' },
@@ -437,7 +438,7 @@ export const dictionary: DictEntry[] = [
   { id: '採掘', word: '採掘', reading: 'さいくつ', pos: '名词（サ变）', topic: 'economy', senses: [{ pos: '名词（サ变）', meaningZh: '把矿物挖出来' }, { pos: '名词', meaningZh: '开采矿物' }], meaningZh: '把矿物挖出来；开采矿物', example: '担当が代わって、採掘する期限が下の方に書いてあった。', exampleZh: '负责人换了之后，开采矿物的期限写在下方。' },
   { id: '採決', word: '採決', reading: 'さいけつ', pos: '名词（サ变）', topic: 'politics', senses: [{ pos: '名词（サ变）', meaningZh: '用表决来决定' }, { pos: '名词', meaningZh: '付诸表决' }], meaningZh: '用表决来决定；付诸表决', example: '書類の末尾で、採決する判断を週明けにした。', exampleZh: '在材料的末尾，把是否付诸表决的判断留到了下周。' },
   { id: '再建', word: '再建', reading: 'さいけん', pos: '名词（サ变）', topic: 'action', senses: [{ pos: '名词（サ变）', meaningZh: '重新建造' }, { pos: '名词', meaningZh: '公司或财政重整' }], meaningZh: '重新建造；公司或财政重整', example: '電話口で、再建しないまま、その日は終わった。', exampleZh: '在电话里，那天还没重新建造就结束了。' },
-  { id: '財源', word: '財源', reading: 'ざいげん', pos: '名词', topic: 'economy', senses: [{ pos: '名词', meaningZh: '钱从哪里来' }], meaningZh: '钱从哪里来', example: '財源を払う前に、宛名を確かめた。', exampleZh: '付钱从哪里来之前确认了抬头。' },
+  { id: '財源', word: '財源', reading: 'ざいげん', pos: '名词', topic: 'economy', senses: [{ pos: '名词', meaningZh: '财源、资金来源' }], meaningZh: '财源、资金来源', example: '新しい政策の財源をどう確保するか。', exampleZh: '新政策的财源要怎样保证。' },
   { id: "在庫", word: "在庫", reading: "ざいこ", pos: "名词", topic: 'economy', senses: [{ pos: "名词", meaningZh: "现有存货" }, { pos: "名词", meaningZh: "仓库里尚未售出的商品" }], meaningZh: "现有存货；仓库里尚未售出的商品", example: "マニュアルの注に、在庫を先に拾い読みした。", exampleZh: "手册的注释里，先把库存挑着读了。" },
   { id: '最善', word: '最善', reading: 'さいぜん', pos: '名词', topic: 'thought', senses: [{ pos: '名词', meaningZh: '所能做到的最好' }], meaningZh: '所能做到的最好', example: '掲示の新しい紙に、最善だけが太字だった。', exampleZh: '新贴的告示上，只有所能做到的最好是粗体。' },
   { id: '採択', word: '採択', reading: 'さいたく', pos: '名词（サ变）', topic: 'action', senses: [{ pos: '名词（サ变）', meaningZh: '从中选定采用' }, { pos: '名词', meaningZh: '会议通过议案' }], meaningZh: '从中选定采用；会议通过议案', example: '朝礼のあと、採択するかどうか、紙に残した。', exampleZh: '早会之后，要不要「从中选定采用」，写在了纸上。' },
@@ -2878,3 +2879,5 @@ export const dictionary: DictEntry[] = [
   { id: "患者", word: "患者", reading: "かんじゃ", pos: "名词", topic: 'life', senses: [{ pos: "名词", meaningZh: "患者、病人" }, { pos: "名词", meaningZh: "（统计里的）就诊人数" }], meaningZh: "患者、病人；（统计里的）就诊人数", example: "インフルエンザの患者数は、六週続けて増えた。", exampleZh: "流感就诊人数连续六周增加。" },
   { id: "取り付け", word: "取り付け", reading: "とりつけ", pos: "名词（サ变）", topic: 'life', senses: [{ pos: "名词（サ变）", meaningZh: "安装、装上" }, { pos: "名词（サ变）", meaningZh: "催讨、提取（存款等）" }, { pos: "名词", meaningZh: "经常去买东西的店" }], meaningZh: "安装、装上；催讨、提取（存款等）；经常去买东西的店", example: "エアコンの取り外しと取り付けを、見積もりに入れた。", exampleZh: "报价里写上了空调的拆卸和安装。" },
 ]
+
+export const dictionary: DictEntry[] = applyW51(dictionaryBase)

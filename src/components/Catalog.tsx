@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
+import { Hanko } from './Hanko.tsx'
 import { sceneOrder } from '../content/scenes.ts'
 import { domainLabel, domainOrder, levelLabel } from '../lib/labels.ts'
 import { useStore } from '../lib/useStore.ts'
@@ -79,18 +80,18 @@ export function Catalog({
     for (const topic of domainOrder) {
       const rows = topics.get(topic)
       if (!rows?.length) continue
-      out.push({ key: topic, heading: `${label} · ${domainLabel[topic]}`, items: byDate(rows) })
+      out.push({ key: topic, heading: `${label} › ${domainLabel[topic]}`, items: byDate(rows) })
     }
     for (const scene of sceneOrder) {
       const rows = scenes.get(scene)
       if (!rows?.length) continue
-      out.push({ key: scene, heading: `${label} · ${scene}`, items: rows })
+      out.push({ key: scene, heading: `${label} › ${scene}`, items: rows })
     }
     for (const [scene, rows] of scenes) {
       if ((sceneOrder as readonly string[]).includes(scene)) continue
-      out.push({ key: scene, heading: `${label} · ${scene}`, items: rows })
+      out.push({ key: scene, heading: `${label} › ${scene}`, items: rows })
     }
-    if (loose.length) out.push({ key: 'daily', heading: `${label} · 生活`, items: loose })
+    if (loose.length) out.push({ key: 'daily', heading: `${label} › 生活`, items: loose })
     return out
   }, [visible, label])
 
@@ -132,9 +133,12 @@ export function Catalog({
           <ul className="item-list">
             {group.items.map((item) => {
               const record = getRecord(mode, item.id)
+              const done = (record?.attempts ?? 0) > 0
+              const rowClass = ['item-row', item.sceneZh ? 'is-life' : '', done ? 'is-done' : ''].filter(Boolean).join(' ')
               return (
                 <li key={item.id}>
-                  <Link to={item.to} className={item.sceneZh ? 'item-row is-life' : 'item-row'}>
+                  <Link to={item.to} className={rowClass}>
+                    {done ? <Hanko /> : null}
                     <span className="item-kicker">
                       {item.sceneZh ?? domainLabel[item.domain]}
                       {item.level ? ` · ${levelLabel[item.level]}` : ''} · {item.meta}

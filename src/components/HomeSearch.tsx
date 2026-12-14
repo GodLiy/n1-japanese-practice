@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
+import { Hanko } from './Hanko.tsx'
 import { articles } from '../content/articles.ts'
 import { dictionary } from '../content/dictionary.ts'
 import { listeningItems } from '../content/listening.ts'
@@ -8,7 +9,8 @@ import { roleScenarios } from '../content/roleplay.ts'
 import { shadowPassages } from '../content/shadowing.ts'
 import { dictTopicLabel, domainLabel, domainOrder, levelLabel } from '../lib/labels.ts'
 import { kataToHira } from '../lib/score.ts'
-import type { ArticleLevel, DictTopic, Domain } from '../types.ts'
+import { useStore } from '../lib/useStore.ts'
+import type { ArticleLevel, DictTopic, Domain, Mode } from '../types.ts'
 
 type ModuleId = 'all' | 'listen' | 'speak' | 'read' | 'word'
 
@@ -56,7 +58,17 @@ function clip(value: string): string {
   return clean.length > 72 ? `${clean.slice(0, 72)}…` : clean
 }
 
+function practiceMode(label: string): Mode | null {
+  if (label === '听力') return 'listen'
+  if (label === '跟读') return 'shadow'
+  if (label === '应对') return 'role'
+  if (label === '朗读') return 'read'
+  if (label === '阅读') return 'article'
+  return null
+}
+
 export function HomeSearch() {
+  const { getRecord } = useStore()
   const [query, setQuery] = useState('')
   const [moduleId, setModuleId] = useState<ModuleId>('all')
   const [topic, setTopic] = useState<Domain | 'all'>('all')
@@ -254,20 +266,37 @@ export function HomeSearch() {
               {practice.length > 0 ? (
                 <>
                   <h3>练习</h3>
-                  <ul className="item-list">
-                    {practice.map((hit) => (
-                      <li key={hit.key}>
-                        <Link to={hit.href} className={hit.life ? 'item-row is-life' : 'item-row'}>
-                          <span className="item-kicker">
-                            {hit.moduleLabel} · {hit.sceneZh ?? hit.topicLabel}
-                            {hit.date ? ` · ${hit.date}` : ''}
-                          </span>
-                          <span className="item-title">{hit.title}</span>
-                          <span className="item-blurb">{clip(hit.blurb)}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+                  {[...practice.reduce((groups, hit) => {
+                    const heading = `${hit.moduleLabel} › ${hit.sceneZh ?? hit.topicLabel}`
+                    const list = groups.get(heading) ?? []
+                    list.push(hit)
+                    groups.set(heading, list)
+                    return groups
+                  }, new Map<string, Hit[]>()).entries()].map(([heading, hits]) => (
+                    <section key={heading} className="catalog-group">
+                      {hits.length > 1 ? <h3>{heading}</h3> : null}
+                      <ul className="item-list">
+                        {hits.map((hit) => {
+                          const mode = practiceMode(hit.moduleLabel)
+                          const id = hit.key.split('-').slice(1).join('-')
+                          const done = mode ? (getRecord(mode, id)?.attempts ?? 0) > 0 : false
+                          return (
+                            <li key={hit.key}>
+                              <Link to={hit.href} className={['item-row', hit.life ? 'is-life' : '', done ? 'is-done' : ''].filter(Boolean).join(' ')}>
+                                {done ? <Hanko /> : null}
+                                <span className="item-kicker">
+                                  {heading}
+                                  {hit.date ? ` · ${hit.date}` : ''}
+                                </span>
+                                <span className="item-title">{hit.title}</span>
+                                <span className="item-blurb">{clip(hit.blurb)}</span>
+                              </Link>
+                            </li>
+                          )
+                        })}
+                      </ul>
+                    </section>
+                  ))}
                 </>
               ) : null}
               {words.length > 0 ? (

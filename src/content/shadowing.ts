@@ -2,6 +2,7 @@ import type { ShadowPassage } from '../types.ts'
 import { moreShadow } from './daily-next.ts'
 import { lifeShadow } from './shadow-life.ts'
 import { newsShadow } from './shadow-news.ts'
+import { w51Shadow } from './week-w51-speak.ts'
 import { applyScene } from './scenes.ts'
 
 const coreShadow: ShadowPassage[] = [
@@ -288,7 +289,7 @@ const coreShadow: ShadowPassage[] = [
   },
 ]
 
-export const shadowPassages: ShadowPassage[] = applyScene([...coreShadow, ...newsShadow, ...lifeShadow, ...moreShadow])
+export const shadowPassages: ShadowPassage[] = applyScene([...coreShadow, ...newsShadow, ...lifeShadow, ...moreShadow, ...w51Shadow])
 
 export function getShadow(id: string): ShadowPassage | undefined {
   return shadowPassages.find((item) => item.id === id)

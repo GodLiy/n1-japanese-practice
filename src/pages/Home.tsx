@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
+import { Hanko } from '../components/Hanko.tsx'
 import { HomeSearch } from '../components/HomeSearch.tsx'
 import { Momiji, Nanten, Tsubaki } from '../components/Momiji.tsx'
 import { articles } from '../content/articles.ts'
@@ -62,6 +63,55 @@ export function Home() {
   )
   const articleAvg = averageBest(state.records, 'article:')
   const done = Object.values(state.records).filter((record) => record.attempts > 0).length
+  const isDone = (mode: 'listen' | 'shadow' | 'role' | 'read' | 'article', id: string) => (getRecord(mode, id)?.attempts ?? 0) > 0
+  const fresh = [
+    ...listeningItems.filter((item) => isThisWeek(item.id)).map((item) => ({
+      key: item.id,
+      to: `/listen/${item.id}`,
+      group: `听解 › ${item.sceneZh ?? domainLabel[item.domain]}`,
+      title: item.title,
+      life: Boolean(item.sceneZh),
+      done: isDone('listen', item.id),
+    })),
+    ...articles.filter((item) => isThisWeek(item.id)).map((item) => ({
+      key: item.id,
+      to: `/reading/${item.id}`,
+      group: `阅读 › ${item.sceneZh ?? domainLabel[item.topic]}`,
+      title: item.title,
+      life: Boolean(item.sceneZh),
+      done: isDone('article', item.id),
+    })),
+    ...shadowPassages.filter((item) => isThisWeek(item.id)).map((item) => ({
+      key: item.id,
+      to: `/speak/shadow/${item.id}`,
+      group: `跟读 › ${item.sceneZh ?? domainLabel[item.domain]}`,
+      title: item.title,
+      life: Boolean(item.sceneZh),
+      done: isDone('shadow', item.id),
+    })),
+    ...roleScenarios.filter((item) => isThisWeek(item.id)).map((item) => ({
+      key: item.id,
+      to: `/speak/role/${item.id}`,
+      group: `应对 › ${item.sceneZh ?? domainLabel[item.domain]}`,
+      title: item.title,
+      life: Boolean(item.sceneZh),
+      done: isDone('role', item.id),
+    })),
+    ...readSets.filter((item) => isThisWeek(item.id)).map((item) => ({
+      key: item.id,
+      to: `/speak/read/${item.id}`,
+      group: `朗读 › ${item.sceneZh ?? domainLabel[item.domain]}`,
+      title: item.title,
+      life: Boolean(item.sceneZh),
+      done: isDone('read', item.id),
+    })),
+  ]
+  const freshGroups = new Map<string, typeof fresh>()
+  for (const item of fresh) {
+    const list = freshGroups.get(item.group) ?? []
+    list.push(item)
+    freshGroups.set(item.group, list)
+  }
   const sentenceCount = readSets.reduce((total, set) => total + set.sentences.length, 0)
   const speakBlurb = speak.summaryZh ?? ('coachZh' in speak ? speak.coachZh : speak.focusZh)
 
@@ -124,66 +174,43 @@ export function Home() {
           本周新增
           {yearEndGreeting() ? <span className="year-end-note">{yearEndGreeting()}</span> : null}
         </h2>
-        <ul className="item-list fresh-list">
-          {listeningItems.filter((item) => isThisWeek(item.id)).map((item) => (
-            <li key={item.id}>
-              <Link to={`/listen/${item.id}`} className={item.sceneZh ? 'item-row is-life' : 'item-row'}>
-                <span className="item-kicker">听解 · {item.sceneZh ?? domainLabel[item.domain]}</span>
-                <span className="item-title">{item.title}</span>
-              </Link>
-            </li>
-          ))}
-          {articles.filter((item) => isThisWeek(item.id)).map((item) => (
-            <li key={item.id}>
-              <Link to={`/reading/${item.id}`} className={item.sceneZh ? 'item-row is-life' : 'item-row'}>
-                <span className="item-kicker">阅读 · {item.sceneZh ?? domainLabel[item.topic]}</span>
-                <span className="item-title">{item.title}</span>
-              </Link>
-            </li>
-          ))}
-          {shadowPassages.filter((item) => isThisWeek(item.id)).map((item) => (
-            <li key={item.id}>
-              <Link to={`/speak/shadow/${item.id}`} className={item.sceneZh ? 'item-row is-life' : 'item-row'}>
-                <span className="item-kicker">跟读 · {item.sceneZh ?? domainLabel[item.domain]}</span>
-                <span className="item-title">{item.title}</span>
-              </Link>
-            </li>
-          ))}
-          {roleScenarios.filter((item) => isThisWeek(item.id)).map((item) => (
-            <li key={item.id}>
-              <Link to={`/speak/role/${item.id}`} className={item.sceneZh ? 'item-row is-life' : 'item-row'}>
-                <span className="item-kicker">应对 · {item.sceneZh ?? domainLabel[item.domain]}</span>
-                <span className="item-title">{item.title}</span>
-              </Link>
-            </li>
-          ))}
-          {readSets.filter((item) => isThisWeek(item.id)).map((item) => (
-            <li key={item.id}>
-              <Link to={`/speak/read/${item.id}`} className={item.sceneZh ? 'item-row is-life' : 'item-row'}>
-                <span className="item-kicker">朗读 · {item.sceneZh ?? domainLabel[item.domain]}</span>
-                <span className="item-title">{item.title}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {[...freshGroups.entries()].map(([heading, items]) => (
+          <section key={heading} className="catalog-group">
+            <h3>{heading}</h3>
+            <ul className="item-list fresh-list">
+              {items.map((item) => (
+                <li key={item.key}>
+                  <Link to={item.to} className={['item-row', item.life ? 'is-life' : '', item.done ? 'is-done' : ''].filter(Boolean).join(' ')}>
+                    {item.done ? <Hanko /> : null}
+                    <span className="item-kicker">{heading}</span>
+                    <span className="item-title">{item.title}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </section>
 
       <section>
         <h2>今天建议</h2>
         <div className="today-grid">
-          <Link to={`/listen/${listen.id}`} className={listen.sceneZh ? 'paper card-link is-life' : 'paper card-link'}>
+          <Link to={`/listen/${listen.id}`} className={['paper', 'card-link', listen.sceneZh ? 'is-life' : '', isDone('listen', listen.id) ? 'is-done' : ''].filter(Boolean).join(' ')}>
+            {isDone('listen', listen.id) ? <Hanko /> : null}
             <span className="item-kicker">听解 · {listen.minutes}</span>
             <strong>{listen.title}</strong>
             <p>{listen.summaryZh ?? listen.situationZh}</p>
             <span className="go">开始听</span>
           </Link>
-          <Link to={`/reading/${article.id}`} className={article.sceneZh ? 'paper card-link is-life' : 'paper card-link'}>
+          <Link to={`/reading/${article.id}`} className={['paper', 'card-link', article.sceneZh ? 'is-life' : '', isDone('article', article.id) ? 'is-done' : ''].filter(Boolean).join(' ')}>
+            {isDone('article', article.id) ? <Hanko /> : null}
             <span className="item-kicker">阅读 · {article.minutes}</span>
             <strong>{article.title}</strong>
             <p>{article.leadZh}</p>
             <span className="go">开始阅读</span>
           </Link>
-          <Link to={`/speak/${pool.mode}/${speak.id}`} className={speak.sceneZh ? 'paper card-link is-life' : 'paper card-link'}>
+          <Link to={`/speak/${pool.mode}/${speak.id}`} className={['paper', 'card-link', speak.sceneZh ? 'is-life' : '', isDone(pool.mode, speak.id) ? 'is-done' : ''].filter(Boolean).join(' ')}>
+            {isDone(pool.mode, speak.id) ? <Hanko /> : null}
             <span className="item-kicker">{modeLabel[pool.mode]} · {speak.minutes}</span>
             <strong>{speak.title}</strong>
             <p>{speakBlurb}</p>

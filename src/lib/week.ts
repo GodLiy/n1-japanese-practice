@@ -1,5 +1,5 @@
-/** Items added in the week of 2026-12-07. Update these floors on the next content week. */
-const weekFloor: Record<string, number> = { L: 69, S: 28, R: 32, P: 22, A: 29 }
+/** Items added in the week of 2026-12-14. Update these floors on the next content week. */
+const weekFloor: Record<string, number> = { L: 79, S: 31, R: 37, P: 24, A: 33 }
 
 export function isThisWeek(id: string): boolean {
   const match = /^(L|S|R|P|A)(\d+)$/.exec(id)
